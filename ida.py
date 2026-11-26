@@ -89,9 +89,10 @@ if should_invoke_bromaida:
 else:
     print_prefixed(">Skipping BromaIDA for this file...")
 
-bindings_commit_hash = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=pathlib.Path(os.environ["BINDINGS_PATH"])).strip().decode()
-bindings_commit_time = time.ctime(int(subprocess.check_output(["git", "log", "-1", "--date=short", "--pretty=format:%ct"], cwd=pathlib.Path(os.environ["BINDINGS_PATH"]))))
-bindings_remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=pathlib.Path(os.environ["BINDINGS_PATH"])).strip().decode()
+git_cwd = pathlib.Path(os.environ["BROMA_PATH"]).parent().parent()
+bindings_commit_hash = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=git_cwd).strip().decode()
+bindings_commit_time = time.ctime(int(subprocess.check_output(["git", "log", "-1", "--date=short", "--pretty=format:%ct"], cwd=git_cwd)))
+bindings_remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=git_cwd).strip().decode()
 
 
 def get_func_name(func_ea):
