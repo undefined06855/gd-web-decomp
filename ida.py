@@ -56,8 +56,7 @@ sys.path.insert(0, str(bida_path.absolute()))
 
 from broma_ida.broma.importer import BromaImporter
 from broma_ida.data.data_manager import DataManager
-from broma_ida.metadata import PLUGIN_GITHUB
-import broma_ida as bida
+import broma_ida.metadata as bida_metadata
 from broma_ida.ida_utils import IDAUtils
 
 dotenv.load_dotenv(cwd / ".env")
@@ -191,7 +190,7 @@ for ea in idautils.Functions():
                 "is_32_bit": ida_ida.inf_is_32bit_exactly(),
                 "is_64_bit": ida_ida.inf_is_64bit(),
                 "idp_name": ida_idp.get_idp_name(),
-                "bida_info": f"{bida.__version__} @ {PLUGIN_GITHUB}",
+                "bida_info": f"{bida_metadata.__version__} @ {bida_metadata.PLUGIN_GITHUB}",
                 "bindings_info": f"commit {bindings_commit_hash} at {bindings_commit_time} from {bindings_remote}",
             }
         )
