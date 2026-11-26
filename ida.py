@@ -58,7 +58,7 @@ from broma_ida.broma.importer import BromaImporter
 from broma_ida.data.data_manager import DataManager
 from broma_ida.metadata import PLUGIN_GITHUB
 import broma_ida as bida
-from broma_ida.utils import IDAUtils
+from broma_ida.ida_utils import IDAUtils
 
 dotenv.load_dotenv(cwd / ".env")
 
