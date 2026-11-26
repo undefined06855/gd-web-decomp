@@ -81,9 +81,8 @@ if should_invoke_bromaida:
 
     # usage also taken from bromaida
     print_prefixed(">Invoking BromaImporter...")
-    # TODO: this will be incorrect, in the future pass the .bro file directly when bromaida gets pushed?
     broma_importer = BromaImporter(
-        IDAUtils.get_platform(), pathlib.Path(os.environ["GEODE_PATH"]) / "loader" / "include" / "Geode" / "cocos", pathlib.Path(os.environ["BROMA_PATH"])
+        IDAUtils.get_platform(), pathlib.Path(os.environ["GEODE_PATH"]) / "loader" / "include" / "Geode" / "cocos", pathlib.Path(os.environ["BROMA_PATH"]) / "Entry.bro"
     )
     broma_importer.parse_bromas()
     broma_importer.import_into_idb()

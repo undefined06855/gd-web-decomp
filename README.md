@@ -17,7 +17,7 @@ See [undefined06855/gd-web-decomp-web](https://github.com/undefined06855/gd-web-
     IDA_DIRECTORY=/path/to/ida
     BROMA_IDA_REPO=Stazzical/BromaIDA
     BROMA_IDA_BRANCH=master
-    BINDINGS_PATH=/your/bindings/directory/bindings/2.209
+    BROMA_PATH=/your/bindings/directory/bindings/2.2091
     GEODE_PATH=/your/geode/path         # for headers
     ```
     (or just set the environment variables)
