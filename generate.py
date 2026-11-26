@@ -143,7 +143,7 @@ def write_output_files(binary_path: pathlib.Path, json_data):
 
     json_data["pseudocode"] = f"{generate_prefix(json_data)}\n{json_data["pseudocode"]}"
 
-    assembly_prefix = "\n".join(line.replace("//", ";", count=1) for line in generate_prefix(json_data).splitlines())
+    assembly_prefix = "\n".join(line.replace("//", ";", 1) for line in generate_prefix(json_data).splitlines())
     json_data["assembly"] = f"{assembly_prefix}\n{json_data["assembly"]}"
 
     with open(cpp_path, "w", encoding="utf-8") as source:
