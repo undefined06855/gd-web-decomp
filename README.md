@@ -15,8 +15,8 @@ See [undefined06855/gd-web-decomp-web](https://github.com/undefined06855/gd-web-
 1. Create a `.env` file based on the following:
     ```
     IDA_DIRECTORY=/path/to/ida
-    BROMA_IDA_REPO=Stazzical/BromaIDA
-    BROMA_IDA_BRANCH=master
+    BROMA_IDA_REPO=undefined06855/BromaIDA
+    BROMA_IDA_BRANCH=temp-gd-web-decomp-changes
     BROMA_PATH=/your/bindings/directory/bindings/2.2091
     ```
     (or just set the environment variables)
