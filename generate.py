@@ -313,4 +313,4 @@ if __name__ == "__main__":
             print(f" - {file[0]}")
 
         # raising canes or something im not american
-        raise Exception([ file[1] for file in failed_files ])
+        raise Exception([file[1] for file in failed_files])
