@@ -104,13 +104,12 @@ def auto_rename_path(path: pathlib.Path) -> pathlib.Path:
     if not path.exists():
         return path
 
-    output = path.with_name(path.name + "_1")
-    i = 2
-    while output.exists():
-        output = output.with_name(output.name + f"_{i}")
+    i = 1
+    while True:
+        candidate = path.with_name(f"{path.stem}_{i}{path.suffix}")
+        if not candidate.exists():
+            return candidate
         i += 1
-
-    return output
 
 
 def write_output_files(binary_path: pathlib.Path, json_data):
@@ -244,7 +243,6 @@ def run_for_one_binary(path: pathlib.Path) -> bool:
                 file.write(line)
 
             process.kill()
-
             return False
 
     process.wait()
