@@ -101,6 +101,9 @@ def generate_prefix(json_data) -> str:
 
 
 def auto_rename_path(path: pathlib.Path) -> pathlib.Path:
+    # __acrt_get_current_directory___crt_win32_buffer_internal_dynamic_resizing_.cpp_1_2_3_4_5_... :(
+    path = pathlib.Path(str(path)[:150])
+
     if not path.exists():
         return path
 
