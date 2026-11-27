@@ -162,7 +162,7 @@ def write_output_files(binary_path: pathlib.Path, json_data):
 
 
 # returns if the binary successfully parsed or not
-def run_for_one_binary(path: pathlib.Path) -> bool:
+def run_for_one_binary(path: pathlib.Path) -> bool | Exception:
     print(f"Running for {path.absolute()}")
 
     # TODO: is there a better way to do this?
@@ -247,14 +247,17 @@ def run_for_one_binary(path: pathlib.Path) -> bool:
                 file.write(line)
 
             process.kill()
-            return False
+
+            print("(This exception will be re-raised once all files are parsed for full stacktrace!)")
+
+            return err
 
     process.wait()
 
     return True
 
 
-def run_for_binaries(binaries: list[pathlib.Path]) -> list[str]:
+def run_for_binaries(binaries: list[pathlib.Path]) -> list[tuple[str, Exception]]:
     extension_do_not_iter_list = [".i64", ".idb"]
     failed_files = []
 
@@ -276,14 +279,14 @@ def run_for_binaries(binaries: list[pathlib.Path]) -> list[str]:
             continue
 
         success = run_for_one_binary(file)
-        if not success:
-            failed_files.append(file.name)
+        if isinstance(success, Exception):
+            failed_files.append((file.name, success))
 
     return failed_files
 
 
 # returns the failed binary names
-def run_for_all_binaries() -> list[str]:
+def run_for_all_binaries() -> list[tuple[str, Exception]]:
     return run_for_binaries([file for file in pathlib.Path("./binaries").iterdir()])
 
 
@@ -310,4 +313,7 @@ if __name__ == "__main__":
     if len(failed_files) > 0:
         print(f"{len(failed_files)} files failed to be parsed!")
         for file in failed_files:
-            print(f" - {file}")
+            print(f" - {file[0]}")
+
+        # raising canes or something im not american
+        raise Exception([ file[1] for file in failed_files ])
