@@ -179,7 +179,7 @@ def run_for_one_binary(path: pathlib.Path) -> bool:
             "-v",  # verbose
             "-P+",  # compress db (there you go prevter)
             # ida.py <cwd> <venv lib path> <invoke bromaida?>
-            f'-S"{pathlib.Path("./ida.py").absolute()}" "{pathlib.Path("./").absolute()}" "{pathlib.Path(sysconfig.get_path("purelib")).absolute()}" "{"True" if invoke_bromaida else "False"}"',  # launch script
+            f'-S"{pathlib.Path("./ida.py").absolute()}" "{pathlib.Path("./").absolute()}" "{pathlib.Path(sysconfig.get_path("purelib")).absolute()}" "{invoke_bromaida}"',  # launch script
             f"{path.absolute()}",
         ],
         stdout=subprocess.PIPE,
