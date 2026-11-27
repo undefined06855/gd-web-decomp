@@ -87,7 +87,7 @@ def generate_prefix(json_data) -> str:
         hookable = False
 
     if hookable:
-        ret += f"// This function is hookable on this platform (idp: {json_data["idp_name"]}, 32 bit: {json_data["is_32_bit"]}, 64 bit: {json_data["is_64_bit"]}!\n"
+        ret += f"// This function is hookable on this platform (idp: {json_data["idp_name"]}, 32 bit: {json_data["is_32_bit"]}, 64 bit: {json_data["is_64_bit"]})!\n"
 
     ret += "// \n"
 
