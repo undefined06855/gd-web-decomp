@@ -18,7 +18,6 @@ See [undefined06855/gd-web-decomp-web](https://github.com/undefined06855/gd-web-
     BROMA_IDA_REPO=Stazzical/BromaIDA
     BROMA_IDA_BRANCH=master
     BROMA_PATH=/your/bindings/directory/bindings/2.2091
-    GEODE_PATH=/your/geode/path         # for headers
     ```
     (or just set the environment variables)
 1. Create a binaries/ directory, and place your binaries into it (if you are in the Geode SDK server, check [Own The Libs](https://discord.com/channels/911701438269386882/1560412524472700991))
