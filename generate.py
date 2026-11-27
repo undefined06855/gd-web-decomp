@@ -101,9 +101,6 @@ def generate_prefix(json_data) -> str:
 
 
 def auto_rename_path(path: pathlib.Path) -> pathlib.Path:
-    # __acrt_get_current_directory___crt_win32_buffer_internal_dynamic_resizing_.cpp_1_2_3_4_5_... :(
-    path = pathlib.Path(str(path)[:150])
-
     if not path.exists():
         return path
 
@@ -132,10 +129,10 @@ def write_output_files(binary_path: pathlib.Path, json_data):
     if file_safe_name.endswith("operator<"):
         file_safe_name = file_safe_name[:-9] + "operator_lt"
 
-    if file_safe_name.endswith("operator<"):
+    if file_safe_name.endswith("operator>"):
         file_safe_name = file_safe_name[:-9] + "operator_gt"
 
-    file_safe_name.replace("~", "d")
+    file_safe_name = file_safe_name.replace("~", "d")
 
     file_safe_name = re.sub(r"[?@:<>,*&~]", "_", file_safe_name)
     file_safe_name = file_safe_name[:100]
