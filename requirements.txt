@@ -8,12 +8,16 @@ certifi==2026.6.17
     # via requests
 charset-normalizer==3.4.9
     # via requests
+colorama==0.4.6
+    # via tqdm
 humanfriendly==10.0
     # via -r requirements.in
 idna==3.18
     # via requests
-pybroma @ git+https://github.com/Prevter/PyBroma.git@v0.4.0
+pybroma @ git+https://github.com/Prevter/PyBroma.git@v0.5.1
     # via -r requirements.in
+pyreadline3==3.5.6
+    # via humanfriendly
 python-dotenv==1.2.2
     # via -r requirements.in
 requests==2.34.2
