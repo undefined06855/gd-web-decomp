@@ -80,7 +80,7 @@ if should_invoke_bromaida:
 
     # usage also taken from bromaida
     print_prefixed(">Invoking BromaImporter...")
-    broma_importer = BromaImporter(IDAUtils.get_platform(), bida_path / "broma_ida" / "types", pathlib.Path(os.environ["BROMA_PATH"]) / "Entry.bro")
+    broma_importer = BromaImporter(IDAUtils.get_platform(), bida_path / "broma_ida" / "types", pathlib.Path(os.environ["BROMA_PATH"]))
     broma_importer.parse_bromas()
     broma_importer.import_into_idb()
 else:
