@@ -69,6 +69,7 @@ ida_auto.auto_wait()
 
 if should_invoke_bromaida:
     # usage taken from bromaida
+    # TODO: rewrite this since datamanager was rewritten
     print_prefixed(">Loading DataManager...")
     DataManager().init(bida_path / "broma_ida" / "shelf")
     DataManager().set("always_overwrite_merge_information", True)
